@@ -1,1 +1,5 @@
 key.json
+
+# Archivos del sistema y caché
+.DS_Store
+__pycache__/
