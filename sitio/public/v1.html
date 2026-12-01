@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head><meta name="robots" content="noindex">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cristóbal Hernández | Cloud & DevOps Engineer</title>
+
+    <!-- Google Fonts: Syne para títulos, DM Sans para cuerpo, JetBrains Mono para código -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 para grilla y componentes base -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Devicons: íconos de tecnologías (Docker, Kubernetes, GitHub, etc.) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- CSS principal del sitio -->
+    <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+
+<body><div style="position:sticky;top:0;z-index:9999;background:#fafaf8;color:#15171b;font:500 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:1px solid #e3e3df">Estás viendo la versión anterior de este sitio (Flask, 2026), archivada tal como estaba. <a href="/" style="color:#2450b0">Ir al sitio actual</a> · <a href="/blog/de-flask-a-astro" style="color:#2450b0">Cómo cambió</a></div>
+
+    <!-- ============================================================
+         NAVBAR: Barra de navegación fija en la parte superior
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="/v1">
+                <span class="brand-ch">CH</span>
+                <span class="brand-sep">|</span>
+                <span class="brand-title">Devops</span>
+            </a>
+
+            <!-- Botón hamburguesa para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links de navegación -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                            href="/v1">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link "
+                            href="/v1/proyectos">Proyectos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link "
+                            href="/v1/stack">Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link "
+                            href="/v1/blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link "
+                            href="/v1/about">Sobre Mí</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         CONTENIDO PRINCIPAL: Cada página inyecta su HTML aquí
+    ============================================================ -->
+    <main>
+        
+
+<!-- ============================================================
+     SECCIÓN HERO: Primera pantalla que ve el visitante
+============================================================ -->
+<section class="hero-section">
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-container">
+
+        <!-- Columna de texto (izquierda) -->
+        <div class="hero-text fade-in">
+            <p class="hero-available">
+                <span class="pulse-dot"></span>
+                DISPONIBLE PARA NUEVOS DESAFÍOS
+            </p>
+            <h1 class="hero-name">Cristóbal <br>Hernández</h1>
+            <h2 class="hero-role">Cloud & DevOps Engineer <span class="role-badge">Junior</span></h2>
+            <p class="hero-desc">
+                Soy un DevOps y Cloud Engineer junior interesado en la automatización
+                de infraestructura y el desarrollo de pipelines CI/CD. Tengo experiencia
+                trabajando con Kubernetes y Google Cloud, creando builds y pipelines que
+                ayudan a mejorar los procesos de despliegue y desarrollo. Me enfoco en
+                seguir aprendiendo y aplicar buenas prácticas para construir infraestructuras
+                más automatizadas, escalables y fáciles de mantener.
+            </p>
+            <div class="hero-btns">
+                <a href="https://www.linkedin.com/in/crist%C3%B3bal-hern%C3%A1ndez-56460b272/" target="_blank"
+                    class="btn-primary-custom">
+                    <i class="devicon-linkedin-plain"></i> LinkedIn
+                </a>
+                <a href="https://drive.google.com/uc?export=download&id=16Phq1BzhxQHOFNmjatumMC_wtzGF10oR"
+                    class="btn-outline-custom" download>
+                    ↓ Descargar CV
+                </a>
+            </div>
+        </div>
+
+        <!-- Columna de imagen (derecha) -->
+        <div class="hero-img-wrap fade-in">
+            <div class="hero-photo-placeholder">
+                <img src="/static/img/foto.png" alt="Cristóbal Hernández">
+            </div>
+            <div class="floating-badge badge-k8s">
+                <i class="devicon-kubernetes-plain"></i> Kubernetes
+            </div>
+            <div class="floating-badge badge-gcp">
+                <i class="devicon-googlecloud-plain colored"></i> Google Cloud
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     SECCIÓN CV — Visualizador y descarga del currículum
+============================================================ -->
+<section class="section-alt">
+    <div class="container">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Mi <span class="accent">Currículum</span></h2>
+            <p class="section-subtitle">Descarga o visualiza mi CV directamente aquí.</p>
+        </div>
+        <div class="cv-wrap fade-in">
+            <div class="text-center mb-4">
+                <a href="https://drive.google.com/uc?export=download&id=16Phq1BzhxQHOFNmjatumMC_wtzGF10oR"
+                    class="btn-primary-custom" download>
+                    ↓ Descargar CV (PDF)
+                </a>
+            </div>
+            <iframe src="https://drive.google.com/file/d/16Phq1BzhxQHOFNmjatumMC_wtzGF10oR/preview" width="100%"
+                height="800px" style="border-radius: 12px; border: 1px solid var(--border);" allow="autoplay">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     PROYECTOS DESTACADOS
+============================================================ -->
+<section class="section-dark">
+    <div class="container">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Proyectos <span class="accent">Destacados</span></h2>
+            <p class="section-subtitle">Proyectos reales donde he implementado infraestructura y desarrollo web.</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Proyecto 1: App Flask en Kubernetes -->
+            <div class="project-card fade-in">
+                <div class="project-card-header">
+                    <h3>App Flask en <span class="accent">Kubernetes</span></h3>
+                    <span class="project-tag">GKE</span>
+                </div>
+                <ul class="project-features">
+                    <li>Dockerización de la aplicación</li>
+                    <li>Despliegue en Google Cloud GKE</li>
+                    <li>Pipeline CI/CD con GitHub Actions</li>
+                    <li>Nginx como reverse proxy</li>
+                    <li>HTTPS con Let's Encrypt</li>
+                </ul>
+                <div class="project-tech-row">
+                    <span class="tech-pill"><i class="devicon-python-plain"></i> Python / Flask</span>
+                    <span class="tech-pill"><i class="devicon-googlecloud-plain colored"></i> Google Cloud</span>
+                    <span class="tech-pill"><i class="devicon-docker-plain colored"></i> Docker</span>
+                    <span class="tech-pill"><i class="devicon-github-original colored"></i> GitHub Actions</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/cristobal-ht" target="_blank" class="proj-link">
+                        <i class="devicon-github-original colored"></i> GitHub
+                    </a>
+                    <a href="/v1/proyectos" class="proj-link accent-link">Ver Detalle →</a>
+                </div>
+            </div>
+
+            <!-- Proyecto 2: Este portafolio -->
+            <div class="project-card fade-in">
+                <div class="project-card-header">
+                    <h3>Portafolio Web <span class="accent">Personal</span></h3>
+                    <span class="project-tag">Flask</span>
+                </div>
+                <ul class="project-features">
+                    <li>Desarrollado con Python & Flask</li>
+                    <li>Templates HTML con Jinja2</li>
+                    <li>Diseño responsive con CSS personalizado</li>
+                    <li>Dockerizado y desplegado en Kubernetes</li>
+                    <li>Script de despliegue automatizado (.sh)</li>
+                </ul>
+                <div class="project-tech-row">
+                    <span class="tech-pill"><i class="devicon-python-plain"></i> Python / Flask</span>
+                    <span class="tech-pill"><i class="devicon-docker-plain colored"></i> Docker</span>
+                    <span class="tech-pill"><i class="devicon-kubernetes-plain colored"></i> Kubernetes</span>
+                    <span class="tech-pill"><i class="devicon-github-original colored"></i> GitHub Actions</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/cristobal-ht" target="_blank" class="proj-link">
+                        <i class="devicon-github-original colored"></i> GitHub
+                    </a>
+                    <a href="/v1/proyectos" class="proj-link accent-link">Ver Detalle →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     STACK PREVIEW
+============================================================ -->
+<section class="section-alt">
+    <div class="container">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Stack & <span class="accent">Herramientas</span></h2>
+            <p class="section-subtitle">Tecnologías que he usado y estoy aprendiendo.</p>
+        </div>
+        <div class="stack-grid fade-in">
+            <div class="stack-category">
+                <h4 class="stack-cat-title">Cloud</h4>
+                <div class="stack-icons">
+                    <div class="stack-item">
+                        <i class="devicon-googlecloud-plain colored"></i>
+                        <span>Google Cloud</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="devicon-kubernetes-plain colored"></i>
+                        <span>GKE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stack-category">
+                <h4 class="stack-cat-title">Containers</h4>
+                <div class="stack-icons">
+                    <div class="stack-item">
+                        <i class="devicon-docker-plain colored"></i>
+                        <span>Docker</span>
+                    </div>
+                    <div class="stack-item">
+                        <i class="devicon-kubernetes-plain colored"></i>
+                        <span>Kubernetes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stack-category">
+                <h4 class="stack-cat-title">CI/CD</h4>
+                <div class="stack-icons">
+                    <div class="stack-item">
+                        <i class="devicon-github-original colored"></i>
+                        <span>GitHub Actions</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stack-category">
+                <h4 class="stack-cat-title">Monitoring & Logs</h4>
+                <div class="stack-icons">
+                    <div class="stack-item">
+                        <i class="devicon-prometheus-original colored"></i>
+                        <span>Prometheus + Grafana</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4 fade-in">
+            <a href="/v1/stack" class="btn-outline-custom">Ver Stack Completo →</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     BLOG PREVIEW
+============================================================ -->
+<section class="section-dark">
+    <div class="container">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Blog <span class="accent">Técnico</span></h2>
+            <p class="section-subtitle">Artículos donde comparto sobre DevOps, Cloud y desarrollo.</p>
+        </div>
+        <div class="blog-grid">
+            <a href="/v1/blog" class="blog-card fade-in">
+                <div class="blog-card-img blog-img-1"></div>
+                <div class="blog-card-body">
+                    <span class="blog-tag">Flask</span>
+                    <h4>Cómo Creé mi Primera Página Web</h4>
+                    <p>Desarrollo de un portafolio personal con Python, Flask, Docker y Kubernetes.</p>
+                    <span class="blog-date">2024</span>
+                </div>
+            </a>
+            <a href="/v1/blog" class="blog-card fade-in">
+                <div class="blog-card-img blog-img-2"></div>
+                <div class="blog-card-body">
+                    <span class="blog-tag cicd">IA</span>
+                    <h4>Menú para una Cocinería del Sur de Chile con IA</h4>
+                    <p>Cómo usé inteligencia artificial para crear un menú digital para un negocio local.</p>
+                    <span class="blog-date">2024</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-name">Cristóbal Hernández</span>
+                <span class="footer-sep">·</span>
+                <span class="footer-role">Cloud & DevOps Engineer</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/crist%C3%B3bal-hern%C3%A1ndez-56460b272/" target="_blank"
+                    title="LinkedIn">
+                    <i class="devicon-linkedin-plain"></i>
+                </a>
+                <a href="https://github.com/cristobal-ht" target="_blank" title="GitHub">
+                    <i class="devicon-github-original" style="color: #e8edf5;"></i>
+                </a>
+                <a href="mailto:cristobal.hernandez.777@gmail.com" title="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.758 2.855L15 11.114V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.114l4.758-2.876L1 5.383v5.731z" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Links legales — van aquí, dentro del container -->
+            <div class="footer-legal">
+                <a href="/v1/politica-de-privacidad-bot-whatsapp">Política de Privacidad</a>
+                <a href="/v1/terminos-bot-whatsapp">Términos del Servicio</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Animaciones de scroll y navbar -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>

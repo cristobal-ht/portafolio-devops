@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro'
+import CaseHeader from '../../components/CaseHeader.astro'
+import ArchMap from '../../components/ArchMap.astro'
+import Gallery from '../../components/Gallery.astro'
+import BiMotor from '../../components/BiMotor.astro'
+import { Image } from 'astro:assets'
+import caja from '../../assets/trabajo/lp-Caja.webp'
+import cobro from '../../assets/trabajo/lp-CajaCobro.webp'
+import cierre from '../../assets/trabajo/lp-Cierre.webp'
+import stock from '../../assets/trabajo/lp-Stock.webp'
+import porVencer from '../../assets/trabajo/lp-PorVencer.webp'
+import recetas from '../../assets/trabajo/lp-Recetas.webp'
+import finanzas from '../../assets/trabajo/lp-Finanzas.webp'
+import ventas from '../../assets/trabajo/lp-Ventas.webp'
+import garMesas from '../../assets/trabajo/lp-GarMesas.webp'
+import garPedido from '../../assets/trabajo/lp-GarPedido.webp'
+import celInicio from '../../assets/trabajo/lp-CelInicio.webp'
+import celEscanear from '../../assets/trabajo/lp-CelEscanear.webp'
+import comanda from '../../assets/trabajo/lp-Comanda.webp'
+---
+<Base title="La Patroncita" description="Sistema de gestión para una cocinería de Chiloé: caja, comandas, inventario por lote y carta QR en 8 idiomas. Next.js 15, Supabase y Cloudflare." wide>
+  <article class="case">
+    <div class="narrow">
+      <CaseHeader
+        nombre="La Patroncita"
+        resumen="Sistema de gestión para La Patroncita, Cocinería N°2, en Chiloé. Une caja, comandas, inventario por lote y una carta QR en 8 idiomas en una sola app."
+        estado="live"
+        estadoTexto="En producción"
+        datos={[
+          { k: 'Rol', v: 'Diseño y desarrollo completo' },
+          { k: 'Desde', v: 'Septiembre 2026' },
+          { k: 'Stack', v: 'Next.js 15, Supabase, Cloudflare' },
+          { k: 'Sitio', v: 'app.lapatroncita.cl', href: 'https://app.lapatroncita.cl' },
+        ]}
+      />
+    </div>
+
+    <figure class="hero-shot">
+      <Image src={caja} alt="Pantalla de caja: mapa de mesas con estados libre, ocupada, pidió la cuenta y pedido nuevo, y la cuenta de la mesa 7 dividida en dos" widths={[960, 1600, 2560]} sizes="(min-width: 1100px) 64rem, 100vw" loading="eager" />
+    </figure>
+
+    <div class="narrow prose">
+      <h2>El problema</h2>
+      <p>Una cocinería de zona turística, con 15 mesas y personal que en buena parte es de edad mayor. El local no sabía con certeza qué tenía en bodega, qué había vendido ni qué se perdía, y la carta en papel no servía para los turistas que no hablan español.</p>
+      <p>Las metas del proyecto quedaron escritas desde el principio: diferencia de inventario de proteínas menor a 5 % contra el conteo físico, cero platos ofrecidos que no hay, comanda en cocina en menos de 5 segundos y cierre de caja en menos de 10 minutos.</p>
+
+      <h2>Qué hace</h2>
+      <ul>
+        <li><strong>Caja:</strong> mapa de mesas, cuentas divididas, propina, pagos y cierre de caja.</li>
+        <li><strong>Garzón:</strong> toma pedidos en su celular, ve qué se agotó y recibe los llamados de mesa. Si no responde en 90 segundos, el aviso pasa a todos y a caja.</li>
+        <li><strong>Cocina y bodega:</strong> comandas impresas en térmica de 80 mm e ingreso y retiro de mercadería con QR, por lote.</li>
+        <li><strong>Recetas e inventario:</strong> cada venta descuenta los insumos de su receta, con aviso de productos por vencer.</li>
+        <li><strong>Carta QR en 8 idiomas</strong> (español, inglés, portugués, francés, italiano, alemán, chino y japonés). Funciona con caché, porque el internet de la zona es inestable.</li>
+      </ul>
+    </div>
+
+    <div class="mid">
+      <ArchMap
+        label="Arquitectura de La Patroncita"
+        caption="Arquitectura en producción. El puente de impresión corre en un equipo del local porque las impresoras térmicas no se alcanzan desde la nube."
+        cols={[
+          { titulo: 'Quién la usa', items: [
+            { t: 'Caja', s: 'PC con teclado y mouse' },
+            { t: 'Garzón', s: 'su propio celular' },
+            { t: 'Cocina y bodega', s: 'tablet o celular' },
+            { t: 'Cliente', s: 'QR de la mesa' },
+          ] },
+          { titulo: 'Aplicación', items: [
+            { t: 'Next.js 15 y React 19', s: 'en Cloudflare Workers', strong: true },
+            { t: 'Carta pública', s: '8 idiomas, con caché' },
+            { t: 'Roles', s: 'admin, caja, garzón, cocina' },
+          ] },
+          { titulo: 'Datos', items: [
+            { t: 'Supabase', s: 'Postgres, Auth y Realtime', strong: true },
+            { t: '47 migraciones SQL' },
+            { t: 'Respaldo nocturno', s: 'GitHub Actions' },
+          ] },
+          { titulo: 'En el local', items: [
+            { t: 'Puente de impresión', s: 'Node, red local' },
+            { t: 'Térmica 80 mm', s: 'comandas y cuentas' },
+            { t: 'Impresora de etiquetas', s: 'lotes con QR' },
+          ] },
+        ]}
+      />
+    </div>
+
+    <div class="narrow prose">
+      <h2>Mapa de diseño</h2>
+      <p>Antes de escribir código diseñé las pantallas de cada rol como maquetas en HTML: 50 pantallas, desde abrir la caja hasta dividir un lote de mercadería. La interfaz se pensó para personas mayores y uso de pie: texto de 16 a 18 px, botones de al menos 44 px y contraste AA.</p>
+      <p class="muted">Estas maquetas usan la paleta rosada original de la marca. En la versión en producción la interfaz pasó a azul petróleo y la marca quedó configurable desde un solo archivo, para poder instalar la misma app en otro negocio.</p>
+    </div>
+    <div class="narrow">
+      <Gallery titulo="Caja y administración" shots={[
+        { src: cobro, alt: 'Pantalla de cobro con métodos de pago y propina', cap: 'Cobro de una cuenta' },
+        { src: cierre, alt: 'Cierre de caja con totales por método de pago', cap: 'Cierre de caja' },
+        { src: stock, alt: 'Stock por producto y lote', cap: 'Stock por lote' },
+        { src: porVencer, alt: 'Lista de productos por vencer', cap: 'Productos por vencer' },
+        { src: recetas, alt: 'Editor de recetas con insumos y cantidades', cap: 'Recetas' },
+        { src: finanzas, alt: 'Resumen de finanzas con gastos e ingresos', cap: 'Finanzas' },
+        { src: ventas, alt: 'Ventas del día por plato', cap: 'Ventas del día' },
+      ]} />
+      <Gallery titulo="Garzón, bodega y cocina" shots={[
+        { src: garMesas, alt: 'Mesas del garzón en el celular', cap: 'Mesas del garzón', phone: true },
+        { src: garPedido, alt: 'Toma de pedido en el celular', cap: 'Toma de pedido', phone: true },
+        { src: celInicio, alt: 'Inicio de bodega con sacar producto e ingresar mercadería', cap: 'Bodega', phone: true },
+        { src: celEscanear, alt: 'Escáner de etiqueta QR', cap: 'Escanear lote', phone: true },
+        { src: comanda, alt: 'Comanda impresa con platos y cambios de la mesa 7', cap: 'Comanda térmica', phone: true },
+      ]} />
+    </div>
+
+    <div class="narrow prose">
+      <h2>Cómo se construyó</h2>
+      <p>La app se construyó con mi sistema de dos motores: cada cambio nace como un prompt numerado, lo ejecuta un agente y solo entra si pasa lint, tipos, reglas, hooks, pruebas unitarias, pruebas end-to-end de la zona tocada y build.</p>
+      <ul>
+        <li>150 specs end-to-end con Playwright, separados por zona de la app.</li>
+        <li>5 flujos de GitHub Actions: CI, e2e rápido, e2e completo después de cada merge, respaldo de producción y un vigilante.</li>
+        <li>Un buscador RAG local sobre la documentación del proyecto (Ollama y embeddings) para consultar decisiones pasadas sin leer todo.</li>
+      </ul>
+    </div>
+    <div class="narrow">
+      <BiMotor compact />
+      <p><a href="/como-construyo">Ver el sistema completo</a></p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .narrow { max-width: var(--col); margin-inline: auto; }
+  .mid { max-width: 54rem; margin-inline: auto; }
+  .hero-shot { margin: 2.5rem 0 3rem; }
+  .hero-shot img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .prose { margin-top: 1rem; }
+</style>

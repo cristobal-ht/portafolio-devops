@@ -1,0 +1,90 @@
+---
+import { getImage } from 'astro:assets'
+import { proyectos } from '../data/trabajo'
+
+// Vista previa que sigue al cursor (solo con puntero fino): el único momento de movimiento de la portada.
+const filas = await Promise.all(
+  proyectos.map(async (p) => ({
+    ...p,
+    preview: p.imagen ? (await getImage({ src: p.imagen, width: 560, format: 'webp' })).src : undefined,
+  })),
+)
+---
+<ul class="projects" data-projects>
+  {filas.map((p) => (
+    <li>
+      <a href={p.href} data-preview={p.preview} data-alt={p.imagenAlt} rel={p.externo ? 'noopener' : undefined}>
+        <span class="name">{p.nombre}{p.externo && <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-label="sitio externo" role="img"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>}</span>
+        <span class="sum">{p.resumen}</span>
+        <span class="meta"><span class="status" data-s={p.estado}>{p.estadoTexto}</span></span>
+      </a>
+    </li>
+  ))}
+</ul>
+<div class="peek" aria-hidden="true" data-peek><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="560" height="350" /></div>
+
+<style>
+  .projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .projects a {
+    display: grid; grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; align-items: baseline;
+    padding-block: 1rem; border-bottom: 1px solid var(--line); text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .name { font-weight: 550; }
+  .ext { display: inline-block; margin-left: 0.35rem; color: var(--muted); vertical-align: 0.05em; }
+  .sum { color: var(--muted); }
+  .projects a:hover .sum { color: var(--fg); }
+  .projects a:hover .name { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 0.22em; }
+  @media (max-width: 640px) {
+    .projects a { grid-template-columns: minmax(0, 1fr) auto; }
+    .sum { grid-column: 1 / -1; grid-row: 2; }
+  }
+  .peek {
+    position: fixed; left: 0; top: 0; width: 280px; pointer-events: none; z-index: 5;
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+    opacity: 0; transform: translate3d(var(--x, 0), var(--y, 0), 0); scale: 0.96; transform-origin: 0 0;
+    transition: opacity 200ms var(--ease-out), scale 200ms var(--ease-out);
+    will-change: transform;
+  }
+  .peek[data-on] { opacity: 1; scale: 1; }
+  .peek img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  @media (hover: none), (pointer: coarse) { .peek { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .peek { display: none; } }
+</style>
+
+<script>
+  function montar() {
+    const lista = document.querySelector<HTMLElement>('[data-projects]')
+    const peek = document.querySelector<HTMLElement>('[data-peek]')
+    if (!lista || !peek || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const img = peek.querySelector('img')!
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, activo = false
+    // Seguimiento con amortiguación: la tarjeta alcanza al cursor sin pegarse a él.
+    const paso = () => {
+      x += (tx - x) * 0.18
+      y += (ty - y) * 0.18
+      peek.style.setProperty('--x', `${x}px`)
+      peek.style.setProperty('--y', `${y}px`)
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 || activo ? requestAnimationFrame(paso) : 0
+    }
+    lista.addEventListener('pointermove', (e) => {
+      tx = e.clientX + 24
+      ty = e.clientY - 90
+      if (!raf) raf = requestAnimationFrame(paso)
+    })
+    lista.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
+      a.addEventListener('pointerenter', (e) => {
+        const src = a.dataset.preview
+        if (!src) { peek.removeAttribute('data-on'); activo = false; return }
+        if (!peek.hasAttribute('data-on')) { x = tx = e.clientX + 24; y = ty = e.clientY - 90 }
+        img.src = src
+        peek.setAttribute('data-on', '')
+        activo = true
+        if (!raf) raf = requestAnimationFrame(paso)
+      })
+    })
+    lista.addEventListener('pointerleave', () => { peek.removeAttribute('data-on'); activo = false })
+  }
+  document.addEventListener('astro:page-load', montar)
+</script>

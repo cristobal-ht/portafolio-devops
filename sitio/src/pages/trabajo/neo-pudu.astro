@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import CaseHeader from '../../components/CaseHeader.astro'
+import shot from '../../assets/trabajo/neopudu.webp'
+---
+<Base title="Neo Pudú" description="Agencia de automatización con IA para pymes en Chile: bots de WhatsApp, asistentes omnicanal y agentes de voz.">
+  <article>
+    <CaseHeader
+      nombre="Neo Pudú"
+      resumen="Mi agencia de automatización con IA. Ofrece a pymes chilenas atención automática por WhatsApp y otros canales, sobre un CRM propio."
+      estado="live"
+      estadoTexto="Activa"
+      datos={[
+        { k: 'Rol', v: 'Fundador' },
+        { k: 'Desde', v: 'Agosto 2026' },
+        { k: 'Sitio', v: 'neopudu.cl', href: 'https://neopudu.cl' },
+      ]}
+    />
+    <figure class="figure">
+      <Image src={shot} alt="Portada de neopudu.cl: titular «Automatizamos tu negocio con IA» y una conversación de WhatsApp que agenda una hora" widths={[672, 1344]} sizes="(min-width: 760px) 42rem, 100vw" />
+      <figcaption>neopudu.cl, construido en Astro.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Tres niveles de servicio</h2>
+      <ol>
+        <li><strong>Bot de WhatsApp</strong> con menú y lógica de negocio.</li>
+        <li><strong>Asistente de IA omnicanal</strong>, que entiende texto libre y notas de voz.</li>
+        <li><strong>Recepcionista o agente por voz.</strong></li>
+      </ol>
+      <p>Todo corre sobre el <a href="/trabajo/crm-neo-pudu">CRM Neo Pudú</a>, con n8n, las APIs de Meta y Groq. <a href="/trabajo/la-patroncita">La Patroncita</a> es el primer sistema a medida entregado bajo la marca.</p>
+    </div>
+  </article>
+</Base>

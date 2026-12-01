@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => p.data.status === 'published')
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+}
+const { post } = Astro.props
+const { Content } = await render(post)
+const fecha = post.data.date.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+// Las entradas antiguas repiten su imagen de portada dentro del texto; solo se muestra arriba si el texto no la trae.
+const portadaEnTexto = post.data.image ? (post.body ?? '').includes(post.data.image) : true
+---
+<Base title={post.data.title} description={post.data.summary} image={post.data.image}>
+  <article>
+    <p class="back"><a href="/blog">Blog</a></p>
+    <h1>{post.data.title}</h1>
+    <p class="meta muted"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fecha}</time>{post.data.tags.length > 0 && <> · {post.data.tags.join(', ')}</>}</p>
+    {!portadaEnTexto && post.data.image && (
+      <img class="cover" src={post.data.image} alt={post.data.imageAlt ?? ''} loading="eager" />
+    )}
+    <div class="prose body"><Content /></div>
+  </article>
+  <p class="more"><a href="/blog">Todas las entradas</a></p>
+</Base>
+
+<style>
+  .back { font-size: var(--text-sm); margin-bottom: 1.25rem; }
+  .back a { color: var(--muted); text-decoration: none; }
+  .back a:hover { color: var(--fg); }
+  .meta { margin-top: 0.875rem; font-size: var(--text-sm); }
+  .cover { margin-top: 2rem; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+  .body { margin-top: 2.25rem; }
+  .more { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: var(--text-sm); }
+</style>

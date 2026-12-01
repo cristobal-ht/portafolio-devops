@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import ProjectList from '../components/ProjectList.astro'
+import BiMotor from '../components/BiMotor.astro'
+import foto from '../assets/foto.webp'
+import caja from '../assets/trabajo/lp-Caja.webp'
+import garMesas from '../assets/trabajo/lp-GarMesas.webp'
+
+const posts = (await getCollection('blog', (p) => p.data.status === 'published'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4)
+const fecha = (d: Date) => d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+---
+<Base>
+  <section class="intro">
+    <Image src={foto} alt="Cristóbal Hernández" width={112} height={112} class="avatar" loading="eager" />
+    <h1>Cristóbal Hernández</h1>
+    <p class="role">Desarrollador de IA y Automatización</p>
+    <div class="stack lead">
+      <p>Construyo productos con modelos de lenguaje que ya se usan todos los días. El más completo es el sistema de una cocinería en Chiloé: caja, comandas, inventario y una carta en 8 idiomas, en producción desde 2026.</p>
+      <p class="muted">Trabajo con TypeScript, Next.js, Supabase y n8n, y construyo con agentes de código bajo pruebas automáticas. Antes fui piloto de vehículos submarinos (ROV).</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="/cv">Ver CV</a>
+      <a class="btn" href="mailto:cristobal.hernandez.777@gmail.com">Escribirme</a>
+      <a class="btn" href="https://github.com/cristobal-ht">GitHub</a>
+    </div>
+  </section>
+
+  <section class="section featured" aria-labelledby="destacado">
+    <a href="/trabajo/la-patroncita" class="feat-media">
+      <Image src={caja} alt="Pantalla de caja de La Patroncita: mapa de mesas, estados y la cuenta de una mesa compartida" widths={[640, 960, 1280]} sizes="(min-width: 760px) 42rem, 100vw" class="feat-main" />
+      <Image src={garMesas} alt="Vista del garzón en el celular con las mesas y sus estados" width={300} class="feat-phone" />
+    </a>
+    <div class="feat-text">
+      <h2 id="destacado"><a href="/trabajo/la-patroncita">La Patroncita</a></h2>
+      <p class="muted">Una sola app para que el local sepa qué tiene, qué vendió y qué perdió. Next.js 15, Supabase y Cloudflare, con 150 pruebas end-to-end y un puente local para impresoras térmicas.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trabajo">
+    <h2 id="trabajo">Trabajo</h2>
+    <ProjectList />
+  </section>
+
+  <section class="section" aria-labelledby="como">
+    <h2 id="como">Cómo construyo</h2>
+    <p class="muted measure">Armé un sistema de dos motores para programar con IA sin perder el control: un modelo local hace las tareas seguras, Claude hace el resto, y nada entra sin pasar siete compuertas.</p>
+    <BiMotor compact />
+    <p><a href="/como-construyo">Ver cómo funciona</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="blog">
+    <h2 id="blog">Blog</h2>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li><a href={`/blog/${p.id}`}><span>{p.data.title}</span><time class="muted mono" datetime={p.data.date.toISOString().slice(0, 10)}>{fecha(p.data.date)}</time></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 1rem; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 1px solid var(--line); }
+  .role { margin-top: 0.5rem; font-size: var(--text-lg); color: var(--muted); }
+  .lead { margin-top: 1.75rem; font-size: var(--text-lg); line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 2rem; }
+  .measure { max-width: 60ch; margin-bottom: 1.5rem; }
+
+  .featured { display: grid; gap: 1.25rem; }
+  .feat-media { position: relative; display: block; margin-bottom: 1.5rem; }
+  .feat-main { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .feat-phone {
+    position: absolute; right: -1.25rem; bottom: -1.5rem; width: 26%; min-width: 7rem;
+    border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow);
+    transition: transform 400ms var(--ease-out);
+  }
+  .feat-media:hover .feat-phone { transform: translateY(-6px); }
+  .feat-text h2 a { text-decoration: none; }
+  .feat-text h2 a:hover { text-decoration: underline; text-decoration-color: var(--faint); }
+  .feat-text p { margin-top: 0.5rem; max-width: 60ch; }
+  @media (max-width: 760px) { .feat-phone { right: 0.5rem; } }
+
+  .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.875rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .posts a:hover span { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 0.22em; }
+  .posts time { font-size: var(--text-sm); white-space: nowrap; }
+</style>

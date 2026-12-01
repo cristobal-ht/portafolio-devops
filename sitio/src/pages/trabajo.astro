@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+import ProjectList from '../components/ProjectList.astro'
+---
+<Base title="Trabajo" description="Proyectos de Cristóbal Hernández: La Patroncita, CRM Neo Pudú, Neo Pudú, OPS Logística y Vimec.">
+  <h1>Trabajo</h1>
+  <p class="lead muted">Lo que he construido desde 2025, con su estado real. Los repositorios son privados; cada proyecto muestra capturas, arquitectura y cómo se hizo.</p>
+  <ProjectList />
+  <p class="note muted">Antes de esto construí este mismo sitio en Flask y lo desplegué en Kubernetes. Quedó archivado tal como estaba: <a href="/v1">ver la versión anterior</a> o <a href="/blog/de-flask-a-astro">leer cómo cambió</a>.</p>
+</Base>
+
+<style>
+  .lead { margin: 1rem 0 2.5rem; font-size: var(--text-lg); max-width: 58ch; }
+  .note { margin-top: 2rem; font-size: var(--text-sm); }
+</style>
