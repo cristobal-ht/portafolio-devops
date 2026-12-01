@@ -1,0 +1,105 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+  wide?: boolean
+}
+
+const {
+  title,
+  description = 'Cristóbal Hernández, desarrollador de IA y automatización. Productos con LLM en producción: La Patroncita, CRM Neo Pudu y bots de WhatsApp.',
+  image = '/og.png',
+} = Astro.props
+const fullTitle = title ? `${title} · Cristóbal Hernández` : 'Cristóbal Hernández · Desarrollador de IA y Automatización'
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site)
+const path = Astro.url.pathname
+const nav = [
+  { href: '/trabajo', label: 'Trabajo' },
+  { href: '/como-construyo', label: 'Cómo construyo' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/cv', label: 'CV' },
+]
+const isActive = (href: string) => path === href || path.startsWith(href + '/')
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Blog de Cristóbal Hernández" href="/rss.xml" />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header wrap-wide">
+      <a class="brand" href="/" aria-label="Inicio, Cristóbal Hernández">Cristóbal Hernández</a>
+      <nav aria-label="Principal">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido" class:list={[Astro.props.wide ? 'wrap-wide' : 'wrap']} transition:animate="fade">
+      <slot />
+    </main>
+
+    <footer class="site-footer wrap-wide">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-title">Hablemos</p>
+          <p class="muted">Busco un equipo donde construir productos con IA. También tomo proyectos de automatización.</p>
+        </div>
+        <ul class="foot-links">
+          <li><a href="mailto:cristobal.hernandez.777@gmail.com">cristobal.hernandez.777@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/crist%C3%B3bal-hern%C3%A1ndez-56460b272/" rel="me">LinkedIn</a></li>
+          <li><a href="https://github.com/cristobal-ht" rel="me">GitHub</a></li>
+          <li><a href="https://neopudu.cl">Neo Pudú</a></li>
+        </ul>
+      </div>
+      <div class="foot-meta muted">
+        <span>Hecho con Astro, servido por Cloudflare.</span>
+        <span><a href="/v1">Versión anterior (Flask)</a> · <a href="/politica-de-privacidad-bot-whatsapp">Privacidad del bot</a> · <a href="/terminos-bot-whatsapp">Términos del bot</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 1rem; top: -3rem; padding: 0.5rem 0.75rem; background: var(--fg); color: var(--bg); border-radius: 6px; z-index: 10; text-decoration: none; }
+  .skip:focus { top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.5rem; }
+  .brand { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+  nav a { color: var(--muted); text-decoration: none; padding-block: 0.375rem; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 0.4em; }
+  main { padding-block: 3rem 5rem; min-height: 60vh; }
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom, 0px)); font-size: var(--text-sm); }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 3rem; }
+  .foot-title { font-weight: 600; margin-bottom: 0.25rem; }
+  .foot-grid .muted { max-width: 38ch; }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.375rem; }
+  .foot-links a { overflow-wrap: anywhere; }
+  .foot-meta { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+  @media (max-width: 640px) { .foot-grid { grid-template-columns: 1fr; } main { padding-top: 1.5rem; } }
+</style>

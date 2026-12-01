@@ -1,0 +1,31 @@
+---
+interface Props {
+  nombre: string
+  resumen: string
+  estado: 'live' | 'dev' | 'done'
+  estadoTexto: string
+  datos: { k: string; v: string; href?: string }[]
+}
+const { nombre, resumen, estado, estadoTexto, datos } = Astro.props
+---
+<header class="case-head">
+  <p class="back"><a href="/trabajo">Trabajo</a></p>
+  <h1>{nombre}</h1>
+  <p class="sum">{resumen}</p>
+  <dl class="facts">
+    <div><dt>Estado</dt><dd><span class="status" data-s={estado}>{estadoTexto}</span></dd></div>
+    {datos.map((d) => (
+      <div><dt>{d.k}</dt><dd>{d.href ? <a href={d.href}>{d.v}</a> : d.v}</dd></div>
+    ))}
+  </dl>
+</header>
+
+<style>
+  .back { font-size: var(--text-sm); margin-bottom: 1.25rem; }
+  .back a { color: var(--muted); text-decoration: none; }
+  .back a:hover { color: var(--fg); }
+  .sum { margin-top: 1rem; font-size: var(--text-lg); color: var(--muted); max-width: 58ch; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem 1.5rem; margin: 2rem 0 0; padding: 1.25rem 0; border-block: 1px solid var(--line); font-size: var(--text-sm); }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0.2rem 0 0; }
+</style>

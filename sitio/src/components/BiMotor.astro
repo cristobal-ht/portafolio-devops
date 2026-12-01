@@ -1,0 +1,92 @@
+---
+// Diagrama del sistema bi motor (scripts/motor.mjs en la-patroncita y crm-neo-pudu).
+// Dos versiones del mismo dibujo: horizontal en pantallas anchas, vertical en el celular.
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props
+const W = 128, H = 58
+const nodosH = [
+  { id: 'p', x: 0, y: 121, t: 'Prompt P-###', s: 'escrito en Obsidian' },
+  { id: 'd', x: 166, y: 121, t: 'Despachador', s: 'una rama por tarea' },
+  { id: 'g', x: 332, y: 121, t: 'Guardia', s: 'instantánea previa' },
+  { id: 'b', x: 498, y: 30, t: 'Motor B', s: 'modelo abierto', m: true },
+  { id: 'a', x: 498, y: 212, t: 'Motor A', s: 'Claude Code', m: true },
+  { id: 'c', x: 664, y: 121, t: '7 compuertas', s: 'lint → build' },
+  { id: 'r', x: 830, y: 121, t: 'Revisión', s: 'bitácora y diff' },
+]
+const nodosV = [
+  { id: 'p', x: 96, y: 0, t: 'Prompt P-###', s: 'escrito en Obsidian' },
+  { id: 'd', x: 96, y: 92, t: 'Despachador', s: 'una rama por tarea' },
+  { id: 'g', x: 96, y: 184, t: 'Guardia', s: 'instantánea previa' },
+  { id: 'b', x: 0, y: 290, t: 'Motor B', s: 'Ollama', m: true },
+  { id: 'a', x: 192, y: 290, t: 'Motor A', s: 'Claude Code', m: true },
+  { id: 'c', x: 96, y: 396, t: '7 compuertas', s: 'lint → build' },
+  { id: 'r', x: 96, y: 488, t: 'Revisión', s: 'bitácora y diff' },
+]
+---
+<figure class:list={['bimotor', { compact }]}>
+  <svg class="h" viewBox="-2 0 964 300" role="img" aria-labelledby="bm-t bm-d">
+    <title id="bm-t">Sistema bi motor</title>
+    <desc id="bm-d">Un prompt pasa por el despachador y el guardia. El motor B, un modelo abierto en Ollama, toma las tareas seguras; el motor A, Claude Code, toma el resto y recibe las que B no logra, con el error. Todo pasa siete compuertas antes de la revisión.</desc>
+    <defs>
+      <marker id="bm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="tip" /></marker>
+    </defs>
+    <g class="edges">
+      <path d="M128 150H166" /><path d="M294 150H332" />
+      <path d="M460 150C480 150 478 59 498 59" /><path d="M460 150C480 150 478 241 498 241" />
+      <path d="M626 59C646 59 644 150 664 150" /><path d="M626 241C646 241 644 150 664 150" />
+      <path d="M792 150H830" />
+      <path class="esc" d="M562 88V212" />
+    </g>
+    <text class="esc-l" x="572" y="144">si falla,</text>
+    <text class="esc-l" x="572" y="162">pasa a A</text>
+    {nodosH.map((n) => (
+      <g class:list={['node', { motor: n.m }]}>
+        <rect x={n.x} y={n.y} width={W} height={H} rx="8" />
+        <text class="t" x={n.x + W / 2} y={n.y + 25}>{n.t}</text>
+        <text class="s" x={n.x + W / 2} y={n.y + 43}>{n.s}</text>
+      </g>
+    ))}
+  </svg>
+
+  <svg class="v" viewBox="-2 -2 324 552" role="img" aria-label="Sistema bi motor, versión vertical">
+    <defs>
+      <marker id="bm-arrow-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="tip" /></marker>
+    </defs>
+    <g class="edges v-edges">
+      <path d="M160 58V92" /><path d="M160 150V184" />
+      <path d="M160 242C160 266 64 266 64 290" /><path d="M160 242C160 266 256 266 256 290" />
+      <path d="M64 348C64 372 160 372 160 396" /><path d="M256 348C256 372 160 372 160 396" />
+      <path d="M160 454V488" />
+      <path class="esc" d="M128 319H192" />
+    </g>
+    {nodosV.map((n) => (
+      <g class:list={['node', { motor: n.m }]}>
+        <rect x={n.x} y={n.y} width={W} height={H} rx="8" />
+        <text class="t" x={n.x + W / 2} y={n.y + 25}>{n.t}</text>
+        <text class="s" x={n.x + W / 2} y={n.y + 43}>{n.s}</text>
+      </g>
+    ))}
+  </svg>
+  {!compact && (
+    <figcaption>Motor B recibe solo tareas que no borran, mueven ni tocan CI, Docker o variables de entorno. Si falla, el mismo prompt pasa a motor A junto con el error. El guardia restaura el repositorio si detecta archivos borrados.</figcaption>
+  )}
+</figure>
+
+<style>
+  .bimotor { margin: 0 0 1.5rem; }
+  .bimotor svg { width: 100%; height: auto; overflow: visible; }
+  .bimotor .h { position: relative; left: 50%; translate: -50% 0; width: min(var(--wide), calc(100vw - 2 * var(--gutter))); max-width: none; }
+  .v { display: none; max-width: 22rem; margin-inline: auto; }
+  @media (max-width: 720px) { .h { display: none; } .v { display: block; } }
+  .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+  .node.motor rect { stroke: var(--accent); stroke-width: 1.5; fill: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+  .node text { text-anchor: middle; font-family: var(--sans); }
+  .node .t { fill: var(--fg); font-size: 15px; font-weight: 600; }
+  .node .s { fill: var(--muted); font-size: 13px; }
+  .edges path { fill: none; stroke: var(--faint); stroke-width: 1.25; marker-end: url(#bm-arrow); }
+  .v-edges path { marker-end: url(#bm-arrow-v); }
+  .edges .esc { stroke: var(--accent); stroke-dasharray: 4 4; }
+  .tip { fill: var(--faint); }
+  .esc-l { fill: var(--muted); font: 13px var(--sans); }
+  figcaption { margin-top: 1rem; font-size: var(--text-sm); color: var(--muted); max-width: 62ch; }
+</style>

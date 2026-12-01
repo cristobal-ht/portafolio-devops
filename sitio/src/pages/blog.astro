@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+const posts = (await getCollection('blog', (p) => p.data.status === 'published'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const fecha = (d: Date) => d.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+---
+<Base title="Blog" description="Notas sobre lo que construyo: IA aplicada, automatización y el camino desde Flask y Kubernetes hasta hoy.">
+  <h1>Blog</h1>
+  <p class="lead muted">Notas sobre lo que construyo y cómo lo construyo.</p>
+  <ol class="list">
+    {posts.map((p) => (
+      <li>
+        <a href={`/blog/${p.id}`}>
+          <time class="muted" datetime={p.data.date.toISOString().slice(0, 10)}>{fecha(p.data.date)}</time>
+          <span class="t">{p.data.title}</span>
+          {p.data.summary && <span class="s muted">{p.data.summary}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .lead { margin: 1rem 0 2.5rem; font-size: var(--text-lg); }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list a { display: grid; gap: 0.25rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+  time { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .t { font-weight: 550; font-size: var(--text-lg); letter-spacing: -0.01em; }
+  .list a:hover .t { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 0.22em; }
+  .s { max-width: 62ch; }
+</style>

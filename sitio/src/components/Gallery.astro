@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+interface Shot { src: ImageMetadata; alt: string; cap: string; phone?: boolean }
+interface Props { shots: Shot[]; titulo?: string }
+const { shots, titulo } = Astro.props
+---
+<div class="gallery">
+  {titulo && <h3>{titulo}</h3>}
+  <div class:list={["grid", { phones: shots.every((s) => s.phone) }]}>
+    {shots.map((s) => (
+      <figure class:list={{ phone: s.phone }}>
+        <a href={s.src.src} aria-label={`Abrir imagen: ${s.cap}`}>
+          <Image src={s.src} alt={s.alt} widths={s.phone ? [240, 480] : [480, 960]} sizes={s.phone ? '(min-width: 760px) 10rem, 40vw' : '(min-width: 760px) 21rem, 100vw'} loading="lazy" />
+        </a>
+        <figcaption>{s.cap}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<style>
+  .gallery { margin: 2rem 0; }
+  h3 { margin-bottom: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem 1rem; align-items: start; }
+  figure { margin: 0; min-width: 0; }
+  .grid.phones { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+  figure img { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+  figure.phone img { border-radius: 14px; }
+  a:hover img { transform: translateY(-2px); box-shadow: var(--shadow); }
+  figcaption { margin-top: 0.5rem; font-size: var(--text-sm); color: var(--muted); }
+</style>

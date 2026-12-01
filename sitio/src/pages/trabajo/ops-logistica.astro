@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import CaseHeader from '../../components/CaseHeader.astro'
+import shot from '../../assets/trabajo/ops.webp'
+---
+<Base title="OPS Logística" description="Sitio comercial B2B para una empresa de logística en Chile, en Next.js 16, y su migración a un servidor nuevo.">
+  <article>
+    <CaseHeader
+      nombre="OPS Logística"
+      resumen="Sitio comercial para una empresa chilena de servicios logísticos B2B, pensado para captar cotizaciones por correo y WhatsApp."
+      estado="done"
+      estadoTexto="Entregado"
+      datos={[
+        { k: 'Rol', v: 'Desarrollo y migración' },
+        { k: 'Año', v: '2026' },
+        { k: 'Stack', v: 'Next.js 16, TypeScript, Jest' },
+        { k: 'Sitio', v: 'opslogistica.cl', href: 'https://opslogistica.cl' },
+      ]}
+    />
+    <figure class="figure">
+      <Image src={shot} alt="Portada de opslogistica.cl: «Hacemos que las cosas pasen», con botones para cotizar y ver servicios" widths={[672, 1344]} sizes="(min-width: 760px) 42rem, 100vw" />
+    </figure>
+    <div class="prose">
+      <ul>
+        <li>Sitio de una página en Next.js 16 y TypeScript: servicios, flota disponible, cobertura, proceso y contacto.</li>
+        <li>Formulario de cotización validado con Zod y protegido con reCAPTCHA v3, con envío por correo y botón de WhatsApp.</li>
+        <li>Textos, colores y logo separados en archivos de contenido, para que el cliente pueda cambiarlos sin tocar componentes.</li>
+        <li>Pruebas con Jest y migración del sitio a un servidor nuevo.</li>
+      </ul>
+    </div>
+  </article>
+</Base>

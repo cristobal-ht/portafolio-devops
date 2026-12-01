@@ -1,0 +1,45 @@
+---
+// Mapa de arquitectura como columnas conectadas. HTML en vez de SVG para que se reacomode en el celular.
+interface Item { t: string; s?: string; strong?: boolean }
+interface Col { titulo: string; items: Item[] }
+interface Props { cols: Col[]; label: string; caption?: string }
+const { cols, label, caption } = Astro.props
+---
+<figure class="arch" aria-label={label}>
+  <div class="cols" style={`--n:${cols.length}`}>
+    {cols.map((c, i) => (
+      <>
+        <div class="col">
+          <p class="ct">{c.titulo}</p>
+          <ul>
+            {c.items.map((it) => (
+              <li class:list={{ strong: it.strong }}><span class="t">{it.t}</span>{it.s && <span class="s">{it.s}</span>}</li>
+            ))}
+          </ul>
+        </div>
+        {i < cols.length - 1 && (
+          <svg class="link" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        )}
+      </>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .arch { margin: 2rem 0; }
+  .cols { display: flex; align-items: stretch; gap: 0.5rem; }
+  .col { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0.875rem; }
+  .ct { font-size: 0.75rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.625rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  li { display: grid; gap: 0.1rem; padding: 0.5rem 0.625rem; border-radius: 6px; background: var(--bg); font-size: var(--text-sm); line-height: 1.35; }
+  li.strong { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .t { font-weight: 550; }
+  .s { color: var(--muted); font-size: 0.8125rem; }
+  .link { flex: 0 0 1.25rem; width: 1.25rem; align-self: center; color: var(--faint); }
+  figcaption { margin-top: 0.75rem; font-size: var(--text-sm); color: var(--muted); }
+  @media (max-width: 720px) {
+    .cols { flex-direction: column; }
+    .link { transform: rotate(90deg); }
+  }
+</style>

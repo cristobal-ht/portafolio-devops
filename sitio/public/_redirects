@@ -1,0 +1,5 @@
+# URLs del sitio Flask que cambiaron de nombre
+/proyectos      /trabajo          301
+/stack          /como-construyo   301
+/about          /cv               301
+/preview/*      /blog             302

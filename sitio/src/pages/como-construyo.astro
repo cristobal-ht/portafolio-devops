@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro'
+import BiMotor from '../components/BiMotor.astro'
+---
+<Base title="Cómo construyo" description="El sistema bi motor de Cristóbal Hernández: dos modelos que programan bajo un guardia anti borrado y siete compuertas automáticas.">
+  <h1>Cómo construyo</h1>
+  <p class="lead muted">Programo con agentes de IA, pero con reglas que no dependen de que el modelo obedezca. Para eso armé un sistema de dos motores que uso en La Patroncita y en el CRM de Neo Pudú.</p>
+
+  <BiMotor />
+
+  <div class="prose">
+    <h2>Los roles</h2>
+    <p>Yo decido qué se construye. Claude, en el chat, ordena el trabajo y escribe cada tarea como un prompt numerado (P-001, P-002…) en una bóveda de Obsidian. Un agente de código la ejecuta. La bóveda guarda las decisiones, para que ninguna sesión empiece de cero.</p>
+
+    <h2>Dos motores, la misma herramienta</h2>
+    <p>Los dos motores son Claude Code. Cambia el modelo que tiene detrás:</p>
+    <ul>
+      <li><strong>Motor A:</strong> Claude (Sonnet). Toma cualquier tarea.</li>
+      <li><strong>Motor B:</strong> un modelo abierto servido por Ollama, conectado a Claude Code por su API compatible. Es más barato, pero solo recibe tareas seguras: si el prompt menciona borrar, mover, renombrar, CI, Docker o variables de entorno, el sistema lo rechaza y lo manda al motor A.</li>
+    </ul>
+    <p>Si el motor B falla, reintenta una vez con el error. Si vuelve a fallar, la misma tarea pasa al motor A junto con lo que salió mal.</p>
+
+    <h2>Defensas que no dependen del modelo</h2>
+    <ul>
+      <li><strong>Guardia:</strong> antes de cada intento toma una instantánea. Si después ve archivos borrados, restaura y detiene todo.</li>
+      <li><strong>Hooks:</strong> bloquean el acceso a archivos <code>.env</code>, borrar o mover archivos y tocar la configuración del propio sistema. Con el motor B también bloquean <code>.github</code>.</li>
+      <li><strong>Permisos:</strong> el agente solo puede usar una lista cerrada de comandos.</li>
+    </ul>
+
+    <h2>Siete compuertas</h2>
+    <p>Un cambio queda listo para revisión solo si pasa, en orden:</p>
+    <ol class="gates">
+      <li>lint</li><li>tipos (tsc)</li><li>reglas del proyecto</li><li>pruebas de los hooks</li><li>pruebas unitarias</li><li>pruebas end-to-end de la zona tocada</li><li>build</li>
+    </ol>
+    <p>Las pruebas end-to-end se eligen según los archivos cambiados: cada parte de la app tiene su zona, y si el cambio es transversal corre la suite completa.</p>
+
+    <h2>Lo que queda escrito</h2>
+    <ul>
+      <li><strong>Despachador:</strong> toma la cola de prompts listos y ejecuta cada uno en su propia rama. Nunca hace push ni toca main.</li>
+      <li><strong>Paquete de revisión:</strong> el diff y el resultado de cada compuerta, para revisarlo sin copiar y pegar.</li>
+      <li><strong>Cronista:</strong> completa el resultado del prompt y agrega una línea a la bitácora del día.</li>
+      <li><strong>Memoria con RAG local:</strong> un buscador sobre la bóveda y la documentación, con embeddings en Ollama, que responde con citas qué se decidió y por qué.</li>
+    </ul>
+
+    <h2>Por qué</h2>
+    <p>Un agente de código es rápido, pero se equivoca con seguridad. Este sistema me deja delegar el trabajo repetitivo a un modelo barato, reservar el modelo caro para lo difícil y dormir tranquilo: nada llega a revisión sin pruebas y nada se borra sin que el guardia lo note.</p>
+  </div>
+</Base>
+
+<style>
+  .lead { margin: 1rem 0 2.5rem; font-size: var(--text-lg); max-width: 58ch; }
+  .prose { margin-top: 1rem; }
+  .gates { columns: 2; column-gap: 2rem; }
+  @media (max-width: 480px) { .gates { columns: 1; } }
+</style>

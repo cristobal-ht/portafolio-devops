@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro'
+import CaseHeader from '../../components/CaseHeader.astro'
+import ArchMap from '../../components/ArchMap.astro'
+---
+<Base title="CRM Neo Pudú" description="CRM multiempresa para 8 rubros con bot de WhatsApp en n8n, respuestas con LLM (Groq) y transcripción de voz con Whisper.">
+  <article>
+    <CaseHeader
+      nombre="CRM Neo Pudú"
+      resumen="Un CRM que se adapta al rubro de cada cliente y un bot de WhatsApp que atiende, agenda y deja registro de cada conversación."
+      estado="dev"
+      estadoTexto="En desarrollo"
+      datos={[
+        { k: 'Rol', v: 'Diseño y desarrollo completo' },
+        { k: 'Desde', v: 'Agosto 2026' },
+        { k: 'Stack', v: 'Next.js 15, Supabase, n8n, Groq' },
+        { k: 'Sitio', v: 'app.neopudu.cl', href: 'https://app.neopudu.cl' },
+      ]}
+    />
+
+    <div class="prose body">
+      <p>Es la plataforma detrás de <a href="/trabajo/neo-pudu">Neo Pudú</a>. Cada empresa cliente tiene su propio espacio, con sus contactos, citas, pedidos y conversaciones, y la interfaz cambia su vocabulario según el rubro: no es lo mismo un paciente que una mascota o un pedido de distribución.</p>
+
+      <h2>Qué hace</h2>
+      <ul>
+        <li><strong>8 rubros:</strong> salud, dental, veterinaria, gastronomía, estética, barbería, distribución y genérico. Cada uno tiene su diccionario de textos.</li>
+        <li><strong>Bot de WhatsApp</strong> sobre la API de WhatsApp Cloud de Meta: responde con un LLM (Groq), transcribe notas de voz con Whisper, agenda en Google Calendar, envía recordatorios y deriva a una persona cuando hace falta.</li>
+        <li><strong>Bandeja y registro:</strong> cada conversación queda guardada en el CRM, junto al contacto.</li>
+        <li><strong>IA para el usuario del CRM:</strong> un asistente dentro de la app, resúmenes diarios del negocio generados por LLM y un probador de prompts por cliente.</li>
+      </ul>
+    </div>
+
+    <ArchMap
+      label="Arquitectura del CRM Neo Pudú"
+      caption="El bot vive en n8n y escribe en la misma base que usa el CRM. Las políticas de Row Level Security separan los datos de cada empresa."
+      cols={[
+        { titulo: 'Canal', items: [
+          { t: 'WhatsApp Cloud API', s: 'Meta' },
+          { t: 'Notas de voz', s: 'audio del cliente' },
+        ] },
+        { titulo: 'Bot (n8n)', items: [
+          { t: 'Enrutador', s: 'por empresa y nivel', strong: true },
+          { t: 'Groq', s: 'respuestas con LLM' },
+          { t: 'Whisper', s: 'voz a texto' },
+          { t: 'Google Calendar', s: 'citas y recordatorios' },
+        ] },
+        { titulo: 'CRM', items: [
+          { t: 'Next.js 15', s: 'multiempresa, 8 rubros', strong: true },
+          { t: 'Asistente de IA' },
+          { t: 'Resúmenes diarios' },
+        ] },
+        { titulo: 'Datos e infraestructura', items: [
+          { t: 'Supabase', s: 'Postgres con RLS', strong: true },
+          { t: '86 migraciones SQL' },
+          { t: 'Docker en Hetzner', s: 'Easypanel, CI en GitHub' },
+        ] },
+      ]}
+    />
+
+    <div class="prose body">
+      <h2>Estado</h2>
+      <p>La plataforma funciona y tiene pruebas end-to-end con Playwright, pero todavía no se vende como producto. Las partes que dependen de un cliente real conectado a n8n se documentan como pendientes en vez de construirse a ciegas.</p>
+      <p class="muted">El repositorio es privado. Si quieres ver el código o una demo, <a href="mailto:cristobal.hernandez.777@gmail.com">escríbeme</a>.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .body { margin-top: 2.5rem; }
+</style>
